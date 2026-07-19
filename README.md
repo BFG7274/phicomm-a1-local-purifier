@@ -198,14 +198,6 @@ README.md
 - 重启 Home Assistant。
 - 同步修改 A1 设备侧连接地址。
 
-## 开源前准备
-
-发布到 GitHub 前，请替换：
-
-- `custom_components/phicomm_a1_local_purifier/manifest.json` 中的 `documentation`。
-- `custom_components/phicomm_a1_local_purifier/manifest.json` 中的 `issue_tracker`。
-- `custom_components/phicomm_a1_local_purifier/manifest.json` 中的 `codeowners`。
-
 ## 许可
 
 MIT
