@@ -1,0 +1,4 @@
+# Service definitions are intentionally empty.
+#
+# Phicomm A1 is controlled through the standard Home Assistant fan services:
+# fan.turn_on, fan.turn_off, fan.set_percentage, and fan.set_preset_mode.

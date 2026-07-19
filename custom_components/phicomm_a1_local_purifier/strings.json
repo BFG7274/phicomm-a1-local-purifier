@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Phicomm A1 Local Purifier",
+        "description": "Add a flashed Phicomm A1 local purifier by its source IP address.",
+        "data": {
+          "host": "Device IP address",
+          "name": "Name"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This Phicomm A1 is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Phicomm A1 Local Purifier Options",
+        "data": {
+          "name": "Name"
+        }
+      }
+    }
+  }
+}
