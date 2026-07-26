@@ -40,12 +40,18 @@ cp -r custom_components/phicomm_a1_local_purifier /config/custom_components/phic
 
 ## 配置
 
-默认监听端口是 `9000`。如需修改，在 `configuration.yaml` 中加入：
+本集成会在 Home Assistant 上启动一个 TCP 服务端，默认监听 `9000` 端口。
+
+A1 空气净化器作为 TCP 客户端主动连接 Home Assistant 的 `9000` 端口。这个端口在 A1 设备固件中写死，普通使用场景下不可修改。因此请确保 Home Assistant 主机的 `9000` 端口可用，并允许局域网设备访问。
+
+如需显式配置监听端口，可在 `configuration.yaml` 中加入：
 
 ```yaml
 phicomm_a1_local_purifier:
   port: 9000
 ```
+
+除非你已经修改了 A1 设备固件中的连接端口，否则不要将这里改成其他端口。
 
 重启 Home Assistant 后添加设备：
 
@@ -57,7 +63,7 @@ phicomm_a1_local_purifier:
 
 ## 设备侧要求
 
-A1 需要主动连接到 Home Assistant 的 TCP 地址：
+A1 会主动连接到以下 TCP 地址：
 
 ```text
 <home-assistant-ip>:9000
@@ -75,7 +81,7 @@ aircleanerconnecter.phicomm.com -> <home-assistant-ip>
 - 使用 AdGuard Home、Pi-hole、OpenWrt dnsmasq 等本地 DNS 服务添加重写记录。
 - 确认 A1 使用的 DNS 是你的路由器或本地 DNS 服务。
 
-如果你修改了监听端口，请同时确认设备固件连接的端口也改为新的端口。
+A1 设备侧连接端口是写死的 `9000`。如果 Home Assistant 没有监听 `9000`，设备将无法连接。
 
 ## Home Assistant 服务
 
@@ -194,9 +200,9 @@ README.md
 
 端口占用：
 
-- 修改 `configuration.yaml` 中的 `phicomm_a1_local_purifier.port`。
+- 查找并停止占用 Home Assistant 主机 `9000` 端口的其他程序。
 - 重启 Home Assistant。
-- 同步修改 A1 设备侧连接地址。
+- 不建议修改 `phicomm_a1_local_purifier.port`，除非你也修改了 A1 固件中的连接端口。
 
 ## 许可
 
