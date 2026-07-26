@@ -2,7 +2,7 @@
 
 将斐讯 A1 空气净化器通过本地 TCP 接入 Home Assistant。
 
-这个项目适用于已经刷入/改造为可连接 Home Assistant TCP 服务的斐讯 A1。设备会主动连接 Home Assistant，本集成负责接收状态并发送控制命令。
+这个项目适用于使用原厂固件的斐讯 A1，不需要刷机或改造设备。通过在局域网 DNS 中将 A1 原厂服务域名指向 Home Assistant，A1 会主动连接本集成提供的本地 TCP 服务。本集成负责接收状态并发送控制命令。
 
 > Home Assistant 目前没有独立的 `air_purifier` 实体平台。空气净化器的风量、开关和模式控制会按 Home Assistant 惯例暴露为 `fan` 实体，但设备名称、型号和预设模式都按空气净化器语义组织。
 
@@ -42,7 +42,7 @@ cp -r custom_components/phicomm_a1_local_purifier /config/custom_components/phic
 
 本集成会在 Home Assistant 上启动一个 TCP 服务端，默认监听 `9000` 端口。
 
-A1 空气净化器作为 TCP 客户端主动连接 Home Assistant 的 `9000` 端口。这个端口在 A1 设备固件中写死，普通使用场景下不可修改。因此请确保 Home Assistant 主机的 `9000` 端口可用，并允许局域网设备访问。
+A1 空气净化器使用原厂固件作为 TCP 客户端主动连接 Home Assistant 的 `9000` 端口。这个端口在 A1 设备固件中写死，普通使用场景下不可修改。因此请确保 Home Assistant 主机的 `9000` 端口可用，并允许局域网设备访问。
 
 如需显式配置监听端口，可在 `configuration.yaml` 中加入：
 

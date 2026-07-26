@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Phicomm A1 Local Purifier",
-        "description": "Add a flashed Phicomm A1 local purifier by its source IP address.",
+        "description": "Add a stock-firmware Phicomm A1 local purifier by its source IP address.",
         "data": {
           "host": "Device IP address",
           "name": "Name"

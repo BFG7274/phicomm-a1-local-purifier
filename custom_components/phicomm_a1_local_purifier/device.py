@@ -22,7 +22,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 class A1TCPServer:
-    """TCP server that receives connections from flashed A1 devices."""
+    """TCP server that receives connections from stock-firmware A1 devices."""
 
     def __init__(self, hass: HomeAssistant, port: int) -> None:
         """Initialize the TCP server."""
